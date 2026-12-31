@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>ZIGZAG | Official Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#080808;color:white;
+ font-family:Inter,Arial,sans-serif;
+ overflow-x:hidden
+}
+:root{--orange:#ff6900;--muted:#aaa}
+header{
+ height:85px;padding:0 8%;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ background:rgba(8,8,8,.88);
+ border-bottom:1px solid #292929;
+ position:sticky;top:0;z-index:10;
+ backdrop-filter:blur(18px)
+}
+.logo{
+ font-family:Orbitron,sans-serif;
+ font-size:26px;font-weight:900;
+ letter-spacing:4px;color:white
+}
+.logo span{color:var(--orange)}
+nav{display:flex;gap:30px}
+nav a{
+ color:#ccc;text-decoration:none;
+ font-size:12px;font-weight:700;
+ letter-spacing:1.5px;transition:.3s
+}
+nav a:hover{color:var(--orange)}
+.hero{
+ min-height:690px;
+ display:flex;align-items:center;
+ padding:100px 9%;
+ position:relative;isolation:isolate;
+ background:
+ linear-gradient(90deg,#080808 0%,rgba(8,8,8,.85) 36%,rgba(8,8,8,.18) 100%),
+ linear-gradient(0deg,#080808 0%,transparent 45%),
+ url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
+}
+.hero:after{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:radial-gradient(ellipse at 75% 45%,transparent 10%,rgba(0,0,0,.22) 75%)
+}
+.hero-content{max-width:700px}
+.eyebrow{
+ color:var(--orange);font-size:12px;
+ letter-spacing:5px;font-weight:800;
+ margin-bottom:25px
+}
+h1{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(55px,9vw,112px);
+ line-height:.98;letter-spacing:-5px;
+ font-weight:900;text-shadow:0 8px 35px #000
+}
+h1 span{
+ color:var(--orange);
+ text-shadow:0 0 35px rgba(255,105,0,.45)
+}
+.hero p{
+ color:#c4c4c4;line-height:1.9;
+ max-width:480px;margin-top:25px;font-size:15px
+}
+.actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:38px}
+.btn{
+ display:inline-flex;align-items:center;
+ justify-content:center;gap:12px;
+ padding:17px 27px;border-radius:5px;
+ text-decoration:none;font-weight:800;
+ font-size:12px;letter-spacing:1.2px;
+ transition:.3s;cursor:pointer
+}
+.primary{
+ color:white;background:linear-gradient(135deg,#ff8a00,#f04a00);
+ box-shadow:0 8px 30px rgba(255,90,0,.3)
+}
+.primary:hover{
+ transform:translateY(-5px);
+ box-shadow:0 12px 45px rgba(255,90,0,.55)
+}
+.secondary{
+ border:1px solid #777;color:white;
+ background:rgba(255,255,255,.05);
+ backdrop-filter:blur(10px)
+}
+.secondary:hover{border-color:var(--orange);color:var(--orange)}
+.section{padding:105px 9%;text-align:center}
+.kicker{
+ color:var(--orange);font-size:11px;
+ letter-spacing:4px;font-weight:800
+}
+h2{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(28px,4vw,43px);
+ margin:17px 0
+}
+h2 span{color:var(--orange)}
+.description{
+ color:#929292;line-height:1.9;
+ max-width:580px;margin:auto;font-size:14px
+}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:22px;margin-top:55px;text-align:left
+}
+.card{
+ background:linear-gradient(145deg,#1c1c1c,#101010);
+ border:1px solid #292929;
+ border-radius:12px;padding:35px 28px;
+ box-shadow:0 15px 45px rgba(0,0,0,.3);
+ transition:.35s
+}
+.card:hover{
+ transform:translateY(-9px);
+ border-color:var(--orange);
+ box-shadow:0 15px 40px rgba(255,105,0,.12)
+}
+.card .icon{font-size:32px;margin-bottom:22px}
+.card h3{font-family:Orbitron,sans-serif;font-size:15px;margin-bottom:15px}
+.card p{color:#999;font-size:13px;line-height:1.8}
+.download{
+ position:relative;overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.7)),
+ url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover;
+ border-top:1px solid #292929;
+ border-bottom:1px solid #292929
+}
+.download-inner{position:relative;z-index:1}
+.download .primary{margin-top:30px}
+footer{
+ padding:40px 8%;text-align:center;
+ background:#050505;color:#777;
+ font-size:11px;letter-spacing:1px;line-height:2
+}
+footer strong{color:var(--orange)}
+@media(max-width:750px){
+ header{padding:0 5%;height:75px}
+ .logo{font-size:20px}
+ nav{gap:12px}
+ nav a{font-size:9px}
+ .hero{min-height:600px;padding:80px 7%;
+ background-position:60% center}
+ h1{letter-spacing:-3px}
+ .cards{grid-template-columns:1fr}
+ .section{padding:75px 7%}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">ZIG<span>ZAG</span></div>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#features">FEATURES</a>
+  <a href="#download">DOWNLOAD</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">🇩🇿 MADE IN ALGERIA</div>
+  <h1>OWN THE<br><span>ROAD.</span></h1>
+  <p>
+   Welcome to ZIGZAG. Experience the roads,
+   discover the cars and enjoy a driving adventure
+   inspired by the Algerian atmosphere.
+  </p>
+  <div class="actions">
+   <a class="btn primary" href="#download">⬇ DOWNLOAD GAME</a>
+   <a class="btn secondary" href="#features">EXPLORE GAME ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="features">
+ <div class="kicker">THE EXPERIENCE</div>
+ <h2>MORE THAN <span>DRIVING.</span></h2>
+ <p class="description">
+  Discover the world of ZIGZAG and experience
+  the passion of driving.
+ </p>
+ <div class="cards">
+  <div class="card">
+   <div class="icon">🏎️</div>
+   <h3>THE CARS</h3>
+   <p>Explore vehicles and enjoy your own driving experience.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🇩🇿</div>
+   <h3>ALGERIAN SPIRIT</h3>
+   <p>A game inspired by Algerian roads and automotive culture.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🔥</div>
+   <h3>MORE TO COME</h3>
+   <p>New improvements and updates are part of the journey.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section download" id="download">
+ <div class="download-inner">
+  <div class="kicker">YOUR JOURNEY STARTS HERE</div>
+  <h2>READY TO <span>DRIVE?</span></h2>
+  <p class="description">
+   Download ZIGZAG and hit the road.
+   Your next driving adventure awaits.
+  </p>
+  <a class="btn primary"
+     href="YOUR_GITHUB_RELEASE_URL"
+     target="_blank" rel="noopener">
+     ⬇ DOWNLOAD ZIGZAG
+  </a>
+ </div>
+</section>
+</main>
+
+<footer>
+ <strong>ZIGZAG</strong> · OFFICIAL GAME WEBSITE<br>
+ © 2026 LOUAY BEN ZIAN GAMES STUDIO<br>
+ MADE WITH PASSION IN ALGERIA 🇩🇿
+</footer>
+</body>
+</html>
