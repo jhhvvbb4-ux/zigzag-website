@@ -8,164 +8,587 @@
 <title>ZIGZAG | Official Game</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:#080808;color:white;
- font-family:Inter,Arial,sans-serif;
- overflow-x:hidden
+:root{
+ --orange:#ff6900;
+ --gold:#ff9d00;
+ --dark:#080808;
+ --muted:#999;
 }
-:root{--orange:#ff6900;--muted:#aaa}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--dark);
+ color:white;
+ font-family:Inter,sans-serif;
+ overflow-x:hidden;
+ cursor:default;
+}
+
+body::after{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:100;
+ opacity:.12;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+}
+
+a{text-decoration:none;color:inherit}
 
 header{
- height:85px;padding:0 8%;
- display:flex;align-items:center;
+ height:85px;
+ padding:0 8%;
+ display:flex;
+ align-items:center;
  justify-content:space-between;
- background:rgba(8,8,8,.88);
- border-bottom:1px solid #292929;
- position:sticky;top:0;z-index:10;
- backdrop-filter:blur(18px)
+ position:fixed;
+ top:0;
+ width:100%;
+ z-index:50;
+ background:rgba(5,5,5,.75);
+ border-bottom:1px solid rgba(255,255,255,.08);
+ backdrop-filter:blur(20px);
+ transition:.4s;
 }
+
 .logo{
  font-family:Orbitron,sans-serif;
- font-size:26px;font-weight:900;
- letter-spacing:4px;color:white
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:4px;
 }
+
 .logo span{color:var(--orange)}
-nav{display:flex;gap:30px}
+
+nav{display:flex;gap:35px}
+
 nav a{
- color:#ccc;text-decoration:none;
- font-size:12px;font-weight:700;
- letter-spacing:1.5px;transition:.3s
+ color:#ccc;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+ transition:.3s;
+ position:relative;
 }
+
+nav a::after{
+ content:"";
+ position:absolute;
+ left:0;
+ bottom:-9px;
+ width:0;
+ height:2px;
+ background:var(--orange);
+ transition:.35s;
+}
+
 nav a:hover{color:var(--orange)}
+nav a:hover::after{width:100%}
+
+.header-button{
+ padding:12px 20px;
+ border:1px solid var(--orange);
+ color:var(--orange);
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:1px;
+ transition:.3s;
+}
+
+.header-button:hover{
+ background:var(--orange);
+ color:white;
+ box-shadow:0 0 25px #ff690077;
+}
+
+/* HERO */
 
 .hero{
- min-height:690px;
- display:flex;align-items:center;
- padding:100px 9%;
- position:relative;isolation:isolate;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ padding:130px 9% 90px;
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
  background:
- linear-gradient(90deg,#080808 0%,rgba(8,8,8,.85) 36%,rgba(8,8,8,.18) 100%),
- linear-gradient(0deg,#080808 0%,transparent 45%),
- url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
+ linear-gradient(90deg,#050505 0%,rgba(5,5,5,.87) 36%,rgba(5,5,5,.2) 100%),
+ linear-gradient(0deg,#080808 0%,transparent 35%),
+ url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90') center/cover;
 }
-.hero:after{
- content:"";position:absolute;inset:0;z-index:-1;
- background:radial-gradient(ellipse at 75% 45%,transparent 10%,rgba(0,0,0,.22) 75%)
+
+.hero::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ background:radial-gradient(circle at 75% 45%,transparent 5%,rgba(0,0,0,.45) 75%);
+ animation:lightMove 8s ease-in-out infinite alternate;
 }
-.hero-content{max-width:700px}
+
+.hero-content{
+ max-width:750px;
+ position:relative;
+ z-index:2;
+ animation:heroEnter 1.3s cubic-bezier(.16,1,.3,1) both;
+}
+
 .eyebrow{
- color:var(--orange);font-size:12px;
- letter-spacing:5px;font-weight:800;
- margin-bottom:25px
+ display:flex;
+ align-items:center;
+ gap:13px;
+ color:var(--orange);
+ font-size:11px;
+ letter-spacing:5px;
+ font-weight:900;
+ margin-bottom:28px;
 }
+
+.eyebrow::before{
+ content:"";
+ width:35px;
+ height:2px;
+ background:var(--orange);
+ box-shadow:0 0 15px var(--orange);
+}
+
 h1{
  font-family:Orbitron,sans-serif;
- font-size:clamp(55px,9vw,112px);
- line-height:.98;letter-spacing:-5px;
- font-weight:900;text-shadow:0 8px 35px #000
+ font-size:clamp(60px,10vw,125px);
+ line-height:.95;
+ letter-spacing:-5px;
+ font-weight:900;
+ text-shadow:0 10px 45px #000;
 }
+
 h1 span{
  color:var(--orange);
- text-shadow:0 0 35px rgba(255,105,0,.45)
+ text-shadow:0 0 40px #ff690077;
 }
+
 .hero p{
- color:#c4c4c4;line-height:1.9;
- max-width:480px;margin-top:25px;font-size:15px
+ color:#c5c5c5;
+ line-height:2;
+ max-width:490px;
+ margin-top:30px;
+ font-size:14px;
 }
-.actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:38px}
+
+.actions{
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+ margin-top:38px;
+}
 
 .btn{
- display:inline-flex;align-items:center;
- justify-content:center;gap:12px;
- padding:17px 27px;border-radius:5px;
- text-decoration:none;font-weight:800;
- font-size:12px;letter-spacing:1.2px;
- transition:.3s;cursor:pointer
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ padding:19px 28px;
+ border-radius:4px;
+ font-weight:900;
+ font-size:11px;
+ letter-spacing:1.4px;
+ transition:.4s cubic-bezier(.2,.8,.2,1);
+ position:relative;
+ overflow:hidden;
 }
-.primary{
- color:white;background:linear-gradient(135deg,#ff8a00,#f04a00);
- box-shadow:0 8px 30px rgba(255,90,0,.3)
-}
-.primary:hover{
- transform:translateY(-5px);
- box-shadow:0 12px 45px rgba(255,90,0,.55)
-}
-.secondary{
- border:1px solid #777;color:white;
- background:rgba(255,255,255,.05);
- backdrop-filter:blur(10px)
-}
-.secondary:hover{border-color:var(--orange);color:var(--orange)}
 
-.section{padding:105px 9%;text-align:center}
-.kicker{
- color:var(--orange);font-size:11px;
- letter-spacing:4px;font-weight:800
+.primary{
+ background:linear-gradient(120deg,#ff9700,#ff4b00);
+ color:white;
+ box-shadow:0 8px 35px #ff690044;
 }
+
+.primary::before{
+ content:"";
+ position:absolute;
+ top:-100%;
+ left:-50%;
+ width:40%;
+ height:300%;
+ transform:rotate(30deg);
+ background:#ffffff40;
+ transition:.7s;
+}
+
+.primary:hover::before{left:130%}
+
+.primary:hover{
+ transform:translateY(-6px) scale(1.04);
+ box-shadow:0 15px 45px #ff690077;
+}
+
+.secondary{
+ border:1px solid #777;
+ color:white;
+ background:#ffffff0a;
+ backdrop-filter:blur(10px);
+}
+
+.secondary:hover{
+ border-color:var(--orange);
+ color:var(--orange);
+ transform:translateY(-5px);
+}
+
+.scroll{
+ position:absolute;
+ bottom:35px;
+ left:9%;
+ color:#888;
+ font-size:9px;
+ letter-spacing:4px;
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+
+.scroll::before{
+ content:"";
+ width:45px;
+ height:1px;
+ background:var(--orange);
+}
+
+/* SPEED LINES */
+
+.speed-lines{
+ position:absolute;
+ right:0;
+ top:0;
+ width:55%;
+ height:100%;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:1;
+}
+
+.speed-lines i{
+ position:absolute;
+ right:-150px;
+ height:1px;
+ width:300px;
+ background:linear-gradient(90deg,transparent,#ff6900,transparent);
+ opacity:0;
+ animation:speed 3s linear infinite;
+}
+
+.speed-lines i:nth-child(1){top:25%;animation-delay:0s}
+.speed-lines i:nth-child(2){top:43%;animation-delay:1s}
+.speed-lines i:nth-child(3){top:65%;animation-delay:2s}
+.speed-lines i:nth-child(4){top:80%;animation-delay:1.5s}
+
+@keyframes speed{
+ 0%{transform:translateX(0);opacity:0}
+ 20%{opacity:.8}
+ 100%{transform:translateX(-110vw);opacity:0}
+}
+
+/* MARQUEE */
+
+.marquee{
+ overflow:hidden;
+ padding:24px 0;
+ background:linear-gradient(90deg,#ff6900,#ff8a00,#ff6900);
+ color:#090909;
+ transform:rotate(-1deg) scale(1.02);
+ position:relative;
+ z-index:3;
+}
+
+.marquee-track{
+ display:flex;
+ width:max-content;
+ animation:marquee 25s linear infinite;
+}
+
+.marquee span{
+ font-family:Orbitron,sans-serif;
+ font-weight:900;
+ font-size:15px;
+ letter-spacing:4px;
+ padding:0 35px;
+}
+
+@keyframes marquee{
+ to{transform:translateX(-50%)}
+}
+
+/* SECTIONS */
+
+.section{
+ padding:125px 9%;
+ text-align:center;
+ position:relative;
+}
+
+.kicker{
+ color:var(--orange);
+ font-size:10px;
+ letter-spacing:5px;
+ font-weight:900;
+}
+
 h2{
  font-family:Orbitron,sans-serif;
- font-size:clamp(28px,4vw,43px);
- margin:17px 0
+ font-size:clamp(29px,4.5vw,50px);
+ margin:20px 0;
+ font-weight:900;
 }
+
 h2 span{color:var(--orange)}
+
 .description{
- color:#929292;line-height:1.9;
- max-width:580px;margin:auto;font-size:14px
+ color:#999;
+ line-height:2;
+ max-width:590px;
+ margin:auto;
+ font-size:14px;
 }
+
+/* CARDS */
 
 .cards{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:22px;margin-top:55px;text-align:left
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:23px;
+ margin-top:65px;
+ text-align:left;
 }
+
 .card{
- background:linear-gradient(145deg,#1c1c1c,#101010);
+ min-height:260px;
+ padding:38px 30px;
+ background:linear-gradient(145deg,#1b1b1b,#0c0c0c);
  border:1px solid #292929;
- border-radius:12px;padding:35px 28px;
- box-shadow:0 15px 45px rgba(0,0,0,.3);
- transition:.35s
+ border-radius:12px;
+ position:relative;
+ overflow:hidden;
+ transition:.5s cubic-bezier(.2,.8,.2,1);
+ opacity:0;
+ transform:translateY(50px);
 }
+
+.card.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+.card::before{
+ content:"";
+ position:absolute;
+ width:170px;
+ height:170px;
+ right:-80px;
+ bottom:-100px;
+ background:var(--orange);
+ filter:blur(85px);
+ opacity:.12;
+ transition:.5s;
+}
+
 .card:hover{
- transform:translateY(-9px);
- border-color:var(--orange);
- box-shadow:0 15px 40px rgba(255,105,0,.12)
+ transform:translateY(-12px);
+ border-color:#ff6900;
+ box-shadow:0 20px 60px #ff69001c;
 }
-.card .icon{font-size:32px;margin-bottom:22px}
-.card h3{font-family:Orbitron,sans-serif;font-size:15px;margin-bottom:15px}
-.card p{color:#999;font-size:13px;line-height:1.8}
+
+.card:hover::before{opacity:.5}
+
+.card .icon{
+ font-size:36px;
+ margin-bottom:30px;
+ display:inline-block;
+ transition:.4s;
+}
+
+.card:hover .icon{
+ transform:scale(1.25) rotate(-10deg);
+}
+
+.card h3{
+ font-family:Orbitron,sans-serif;
+ font-size:14px;
+ margin-bottom:17px;
+}
+
+.card p{
+ color:#999;
+ font-size:13px;
+ line-height:1.9;
+}
+
+/* SHOWCASE */
+
+.showcase{
+ min-height:580px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ padding:100px 9%;
+ background:
+ linear-gradient(90deg,#080808 0%,#080808cc 45%,#08080822 100%),
+ url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=90') center/cover;
+}
+
+.showcase-content{
+ max-width:540px;
+ position:relative;
+ z-index:2;
+}
+
+.showcase h2{
+ line-height:1.3;
+}
+
+.showcase p{
+ color:#aaa;
+ font-size:14px;
+ line-height:2;
+ margin-top:20px;
+}
+
+.stats{
+ display:flex;
+ gap:55px;
+ margin-top:35px;
+}
+
+.stat strong{
+ display:block;
+ font-family:Orbitron,sans-serif;
+ color:var(--orange);
+ font-size:30px;
+}
+
+.stat span{
+ font-size:9px;
+ color:#999;
+ letter-spacing:2px;
+}
+
+/* DOWNLOAD */
 
 .download{
- position:relative;overflow:hidden;
+ padding:125px 9%;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
  background:
- linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.7)),
- url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover;
+ linear-gradient(180deg,#080808cc,#080808f5),
+ url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=2000&q=85') center/cover fixed;
  border-top:1px solid #292929;
- border-bottom:1px solid #292929
+ border-bottom:1px solid #292929;
 }
-.download-inner{position:relative;z-index:1}
-.download .primary{margin-top:30px}
+
+.download::before,
+.download::after{
+ content:"";
+ position:absolute;
+ width:350px;
+ height:350px;
+ border-radius:50%;
+ filter:blur(100px);
+ background:#ff6900;
+ opacity:.09;
+}
+
+.download::before{top:-180px;left:-150px}
+.download::after{bottom:-200px;right:-150px}
+
+.download-inner{position:relative;z-index:2}
+
+.download .primary{margin-top:35px}
+
+.download-note{
+ margin-top:20px;
+ color:#777;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+/* FOOTER */
 
 footer{
- padding:40px 8%;text-align:center;
- background:#050505;color:#777;
- font-size:11px;letter-spacing:1px;line-height:2
+ padding:55px 8%;
+ text-align:center;
+ background:#050505;
+ color:#777;
+ font-size:10px;
+ letter-spacing:2px;
+ line-height:2.5;
 }
-footer strong{color:var(--orange)}
 
-@media(max-width:750px){
- header{padding:0 5%;height:75px}
- .logo{font-size:20px}
- nav{gap:12px}
+footer strong{
+ color:var(--orange);
+ font-family:Orbitron,sans-serif;
+ font-size:20px;
+}
+
+/* REVEAL */
+
+.reveal{
+ opacity:0;
+ transform:translateY(45px);
+ transition:1s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* ANIMATIONS */
+
+@keyframes heroEnter{
+ from{opacity:0;transform:translateY(60px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes lightMove{
+ from{opacity:.5}
+ to{opacity:1}
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+ header{padding:0 5%}
+ nav{gap:15px}
  nav a{font-size:9px}
- .hero{min-height:600px;padding:80px 7%;
- background-position:60% center}
- h1{letter-spacing:-3px}
+ .header-button{display:none}
  .cards{grid-template-columns:1fr}
- .section{padding:75px 7%}
+ .hero{background-position:60% center}
+ .section{padding:90px 7%}
+ .showcase{background-position:65% center}
+}
+
+@media(max-width:550px){
+ header{height:72px}
+ .logo{font-size:19px}
+ nav{gap:12px}
+ nav a{font-size:8px;letter-spacing:0}
+ .hero{min-height:850px;padding:130px 7% 100px;background-position:62% center}
+ h1{font-size:65px;letter-spacing:-4px}
+ .hero p{font-size:13px}
+ .btn{width:100%;padding:18px 10px}
+ .actions{gap:12px}
+ .scroll{left:7%}
+ .stats{gap:25px}
+ .stat strong{font-size:23px}
+ .marquee span{font-size:12px}
+ .download{background-attachment:scroll}
 }
 </style>
 </head>
@@ -173,87 +596,234 @@ footer strong{color:var(--orange)}
 <body>
 
 <header>
- <div class="logo">ZIG<span>ZAG</span></div>
+ <a href="#home" class="logo">ZIG<span>ZAG</span></a>
+
  <nav>
   <a href="#home">HOME</a>
   <a href="#features">FEATURES</a>
+  <a href="#showcase">WORLD</a>
   <a href="#download">DOWNLOAD</a>
  </nav>
+
+ <a href="#download" class="header-button">GET THE GAME ↗</a>
 </header>
 
 <main>
 
 <section class="hero" id="home">
+
+ <div class="speed-lines">
+  <i></i><i></i><i></i><i></i>
+ </div>
+
  <div class="hero-content">
   <div class="eyebrow">🇩🇿 MADE IN ALGERIA</div>
+
   <h1>OWN THE<br><span>ROAD.</span></h1>
+
   <p>
    Welcome to ZIGZAG. Experience the roads,
-   discover the cars and enjoy a driving adventure
-   inspired by the Algerian atmosphere.
+   discover incredible cars and enjoy a driving
+   adventure inspired by the Algerian atmosphere.
+   Your road. Your rules. Your story.
   </p>
+
   <div class="actions">
    <a class="btn primary" href="#download">⬇ DOWNLOAD GAME</a>
    <a class="btn secondary" href="#features">EXPLORE GAME ↗</a>
   </div>
  </div>
+
+ <div class="scroll">SCROLL TO EXPLORE</div>
+
 </section>
 
+<div class="marquee">
+ <div class="marquee-track">
+  <span>⚡ ZIGZAG</span>
+  <span>🏎️ FEEL THE SPEED</span>
+  <span>🇩🇿 MADE IN ALGERIA</span>
+  <span>🔥 OWN THE ROAD</span>
+  <span>⚡ ZIGZAG</span>
+  <span>🏎️ FEEL THE SPEED</span>
+  <span>🇩🇿 MADE IN ALGERIA</span>
+  <span>🔥 OWN THE ROAD</span>
+ </div>
+</div>
+
 <section class="section" id="features">
- <div class="kicker">THE EXPERIENCE</div>
- <h2>MORE THAN <span>DRIVING.</span></h2>
- <p class="description">
-  Discover the world of ZIGZAG and experience
-  the passion of driving.
- </p>
+
+ <div class="reveal">
+  <div class="kicker">THE EXPERIENCE</div>
+  <h2>MORE THAN <span>DRIVING.</span></h2>
+
+  <p class="description">
+   Discover the world of ZIGZAG and experience
+   the passion of driving in a world inspired by Algeria.
+  </p>
+ </div>
 
  <div class="cards">
+
   <div class="card">
    <div class="icon">🏎️</div>
    <h3>THE CARS</h3>
-   <p>Explore vehicles and enjoy your own driving experience.</p>
+   <p>
+    Explore vehicles, enjoy the road and
+    create your own driving experience.
+   </p>
   </div>
 
   <div class="card">
    <div class="icon">🇩🇿</div>
    <h3>ALGERIAN SPIRIT</h3>
-   <p>A game inspired by Algerian roads and automotive culture.</p>
+   <p>
+    A driving adventure inspired by
+    Algerian roads and automotive culture.
+   </p>
   </div>
 
   <div class="card">
    <div class="icon">🔥</div>
    <h3>MORE TO COME</h3>
-   <p>New improvements and updates are part of the journey.</p>
+   <p>
+    New improvements and exciting updates
+    are part of the ZIGZAG journey.
+   </p>
   </div>
+
  </div>
+
 </section>
 
-<section class="section download" id="download">
- <div class="download-inner">
+<section class="showcase" id="showcase">
+
+ <div class="showcase-content reveal">
+
+  <div class="kicker">THE WORLD OF ZIGZAG</div>
+
+  <h2>FEEL THE <span>ROAD.</span><br>LIVE THE SPEED.</h2>
+
+  <p>
+   Every road has a story.
+   Every car has a personality.
+   Discover a new driving experience
+   with ZIGZAG.
+  </p>
+
+  <div class="stats">
+   <div class="stat">
+    <strong>01</strong>
+    <span>YOUR WORLD</span>
+   </div>
+
+   <div class="stat">
+    <strong>∞</strong>
+    <span>YOUR JOURNEY</span>
+   </div>
+
+   <div class="stat">
+    <strong>DZ</strong>
+    <span>YOUR IDENTITY</span>
+   </div>
+  </div>
+
+ </div>
+
+</section>
+
+<section class="download" id="download">
+
+ <div class="download-inner reveal">
+
   <div class="kicker">YOUR JOURNEY STARTS HERE</div>
+
   <h2>READY TO <span>DRIVE?</span></h2>
+
   <p class="description">
    Download ZIGZAG and hit the road.
    Your next driving adventure awaits.
   </p>
 
   <a class="btn primary"
-     href="https://github.com/jhhvvbb4-ux/zigzag-website/releases/download/1.0.0/ZIGZAG.exe"
-     target="_blank"
-     rel="noopener">
-     ⬇ DOWNLOAD ZIGZAG
+   href="https://github.com/jhhvvbb4-ux/zigzag-website/releases/download/1.0.0/ZIGZAG.exe"
+   target="_blank"
+   rel="noopener">
+   ⬇ DOWNLOAD ZIGZAG
   </a>
 
+  <div class="download-note">
+   WINDOWS PC · OFFICIAL GAME DOWNLOAD
+  </div>
+
  </div>
+
 </section>
 
 </main>
 
 <footer>
- <strong>ZIGZAG</strong> · OFFICIAL GAME WEBSITE<br>
+ <strong>ZIGZAG</strong><br>
+ OFFICIAL GAME WEBSITE<br>
  © 2026 LOUAY BEN ZIAN GAMES STUDIO<br>
  MADE WITH PASSION IN ALGERIA 🇩🇿
 </footer>
+
+<script>
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   entry.target.classList.add('show');
+  }
+ });
+},{threshold:.15});
+
+document.querySelectorAll('.reveal,.card').forEach(el=>{
+ observer.observe(el);
+});
+
+/* HEADER EFFECT */
+
+const header=document.querySelector('header');
+
+window.addEventListener('scroll',()=>{
+ if(window.scrollY>50){
+  header.style.background='rgba(5,5,5,.96)';
+  header.style.boxShadow='0 10px 35px #0008';
+ }else{
+  header.style.background='rgba(5,5,5,.75)';
+  header.style.boxShadow='none';
+ }
+});
+
+/* SUBTLE PARALLAX */
+
+const hero=document.querySelector('.hero');
+
+window.addEventListener('scroll',()=>{
+ if(window.innerWidth>750){
+  const y=window.scrollY;
+  hero.style.backgroundPosition=`center ${y*.35}px`;
+ }
+},{passive:true});
+
+/* CARD POINTER GLOW */
+
+document.querySelectorAll('.card').forEach(card=>{
+ card.addEventListener('mousemove',e=>{
+  const r=card.getBoundingClientRect();
+  card.style.background=
+   `radial-gradient(circle at ${e.clientX-r.left}px ${e.clientY-r.top}px,#292019,#101010 70%)`;
+ });
+
+ card.addEventListener('mouseleave',()=>{
+  card.style.background='linear-gradient(145deg,#1b1b1b,#0c0c0c)';
+ });
+});
+</script>
 
 </body>
 </html>
